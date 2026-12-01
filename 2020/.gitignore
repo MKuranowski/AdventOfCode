@@ -1,0 +1,6 @@
+.clj-kondo
+.cpcache
+.lsp
+.vscode
+__pycache__
+input/
