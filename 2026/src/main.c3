@@ -14,6 +14,8 @@ enum Solution : (String name, Solver solver)
 	DAY_02B { "02b", &day02::solve_b },
 	DAY_03A { "03a", &day03::solve_a },
 	DAY_03B { "03b", &day03::solve_b },
+	DAY_04A { "04a", &day04::solve_a },
+	DAY_04B { "04b", &day04::solve_b },
 }
 
 fn String? load_input(Solution s, bool test = false)
@@ -21,7 +23,12 @@ fn String? load_input(Solution s, bool test = false)
 	Allocator outer = tmem;
 	@pool()
 	{
-		String filename = string::tformat("input/%s%s", s.name[:2], test ? "-test" : "");
+		// Try part-specific file (e.g. "input/04a-test")
+		String filename = string::tformat("input/%s%s", s.name, test ? "-test" : "");
+		if (try content = io::file::load(outer, filename)) return (String)content;
+
+		// Generic file (e.g. "input/01")
+		filename = string::tformat("input/%s%s", s.name[:2], test ? "-test" : "");
 		return (String)io::file::load(outer, filename);
 	};
 }
