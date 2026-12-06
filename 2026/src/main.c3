@@ -18,6 +18,8 @@ enum Solution : (String name, Solver solver)
 	DAY_04B { "04b", &day04::solve_b },
 	DAY_05A { "05a", &day05::solve_a },
 	DAY_05B { "05b", &day05::solve_b },
+	DAY_06A { "06a", &day06::solve_a },
+	DAY_06B { "06b", &day06::solve_b },
 }
 
 fn String? load_input(Solution s, bool test = false)
