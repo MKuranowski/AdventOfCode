@@ -145,6 +145,12 @@ fn void AStarQueueItem.update_score(&self, State ends)
 	assert(self.s.size % 2 == 0);
 	assert(self.s.size == ends.size);
 
+	// A* Heuristic - minimal number of moves that we'd have to perform to reach the shelter.
+	// Robot that's further away would have to perform as many moves as its manhattan distance
+	// to its end location; so we use that.
+	// NOTE: This could be improved by using actual distances by pre-computing a table
+	// for each shelter, but basic manhattan distance is good enough.
+
 	self.score = self.distance;
 	for (sz robot = 0; robot < self.s.size; robot += 2)
 	{
