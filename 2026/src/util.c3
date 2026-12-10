@@ -35,6 +35,29 @@ fn Pair{String, String} String.partition(self, String sep)
 }
 
 <*
+ Type expected for a predicate function on array elements.
+*>
+macro typeid @predicate_fn(#array) @const
+{
+	return $Typeof(fn bool ($Typeof(#array[0]) element) => true);
+}
+
+<*
+ Executes the provided body with index in array where predicate returns true.
+*>
+macro void @foreach_match(array, #predicate; @body(index, element))
+{
+	$Typefrom(@predicate_fn(array)) $predicate = #predicate;
+	foreach (index, element : array)
+	{
+		if ($predicate(element))
+		{
+			@body(index, element);
+		}
+	}
+}
+
+<*
  2D grid view over a flat row-major array.
 
  As an invariant, `entries.len` must be a multiple of `stride`.
@@ -129,6 +152,13 @@ fn bool Grid.is_valid_index(
  @ensure return < self.entries.len : `Access out of bounds`
 *>
 fn sz Grid.to_offset(&self, sz[<2>] index) @inline => index[0] * self.stride + index[1];
+
+<*
+ Converts an offset into the flat array of `entries` into a 2D row-major index.
+
+ @require offset >= 0, offset < self.entries.len : `Access out of bounds`
+*>
+fn sz[<2>] Grid.to_index(&self, sz offset) => { offset / self.stride, offset % self.stride };
 
 <*
  Gets the element at given index, stored in row-major order.
