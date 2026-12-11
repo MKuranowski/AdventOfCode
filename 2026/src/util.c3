@@ -221,3 +221,30 @@ fn void GridRows.set(&self, sz row, Type[] new_val) @operator([]=)
 {
 	self.entries[row * self.stride:self.stride] = new_val[..];
 }
+
+<*
+ Range of integers, inclusive on both ends. Assumed empty if `end < start`.
+*>
+struct Range
+{
+	long start;
+	long end;
+}
+
+fn bool Range.equals(self, Range other) @inline @operator(==) => self.start == other.start && self.end == other.end;
+
+fn bool Range.less(
+	self,
+	Range other
+) @inline @operator(<) => self.start < other.start || (self.start == other.start && self.end < other.end);
+
+macro uint Range.hash(self) => ((long[<2>]) { self.start, self.end }).hash();
+
+fn sz Range.len(self) @inline @operator(len) => max((sz)self.end - (sz)self.start + 1, 0);
+
+<*
+ @require [i] self.start + i <= self.end : "Access out of bounds"
+*>
+fn long Range.get(self, sz i) @inline @operator([]) => self.start + i;
+
+fn bool Range.is_empty(self) @inline => self.end < self.start;
