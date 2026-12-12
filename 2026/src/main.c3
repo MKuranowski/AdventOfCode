@@ -29,6 +29,7 @@ enum Solution : (String name, Solver solver)
 	DAY_10B { "10b", &day10::solve_b },
 	DAY_11A { "11a", &day11::solve_a },
 	DAY_11B { "11b", &day11::solve_b },
+	DAY_12A { "12a", &day12::solve_a },
 }
 
 fn String? load_input(Solution s, bool test = false)
